@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#1F4A3D">
+<title>Рычаги счастья — демо</title>
+<link rel="icon" href="img/ikonka.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="app.css?v=33056526">
+</head>
+<body>
+<div class="app" id="app"><div class="body center"><div class="loader" aria-label="Загрузка"></div></div></div>
+<nav class="tabbar hidden" id="tabbar" aria-label="Разделы">
+  <a href="#karta" data-tab="karta"><i>⛰</i>Путь</a>
+  <a href="#kabinet" data-tab="kabinet"><i>🗺</i>Кабинет</a>
+  <a href="#segodnya" data-tab="segodnya"><i>🔥</i>Сегодня</a>
+  <a href="#profil" data-tab="profil"><i>👤</i>Профиль</a>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+// Демо без сервера. Содержимое методики лежит в kontent.enc в зашифрованном виде и открывается кодом доступа.
+// Всё, что ты вводишь, остаётся в этом браузере (localStorage) и никуда не отправляется.
+(function () {
+  const app = document.getElementById('app');
+  const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  async function rasshifrovat(enc, kod) {
+    const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(kod), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey({name: 'PBKDF2', salt: b64(enc.s), iterations: enc.n, hash: 'SHA-256'}, km,
+      {name: 'AES-GCM', length: 256}, false, ['decrypt']);
+    const raw = await crypto.subtle.decrypt({name: 'AES-GCM', iv: b64(enc.i)}, key, b64(enc.c));
+    return JSON.parse(new TextDecoder().decode(raw));
+  }
+  function skript(src) {
+    return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error(src)); document.body.appendChild(s); });
+  }
+  async function zapustit(k) {
+    window.__KONTENT = k;
+    await skript('demo-api.js?v=33056526');
+    await skript('app.js?v=33056526');
+  }
+  function forma(enc, oshibka) {
+    app.innerHTML = '<div class="body" style="padding-top:64px"><h2 class="t">Демо «Рычагов счастья»</h2>' +
+      '<p class="sub">Закрытая версия для проверки. Введи код доступа — он открывает содержание. Всё, что ты вводишь, остаётся только в этом браузере.</p>' +
+      '<form id="kf" novalidate><label class="field"><span>Код доступа</span><input name="kod" type="password" autocomplete="off" autocapitalize="off" required></label>' +
+      '<div class="err" id="kerr">' + (oshibka || '') + '</div><button class="btn tur mt8" type="submit">Открыть</button></form></div>';
+    document.getElementById('kf').onsubmit = async e => {
+      e.preventDefault();
+      const kod = e.target.kod.value.trim(), btn = e.target.querySelector('button');
+      btn.disabled = true;
+      try { const k = await rasshifrovat(enc, kod); localStorage.setItem('rg_kod', kod); await zapustit(k); }
+      catch (er) { document.getElementById('kerr').textContent = 'Код не подошёл. Проверь и введи ещё раз'; btn.disabled = false; }
+    };
+  }
+  (async () => {
+    let enc;
+    try { enc = await (await fetch('kontent.enc?v=33056526', {cache: 'no-cache'})).json(); }
+    catch (e) { app.innerHTML = '<div class="body center"><p class="sub">Не получилось загрузить страницу. Обнови её.</p></div>'; return; }
+    const kod = localStorage.getItem('rg_kod');
+    if (kod) { try { return await zapustit(await rasshifrovat(enc, kod)); } catch (e) { localStorage.removeItem('rg_kod'); } }
+    forma(enc);
+  })();
+})();
+</script>
+</body>
+</html>
