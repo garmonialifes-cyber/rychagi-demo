@@ -265,10 +265,14 @@ function ekranSoglasie() {
 
 // ---------- приветствие и введение дня 1 ----------
 function ekranPrivet() {
+  const privUrl = safeUrl(T('privet_audio_url'));
   APP().innerHTML = hero(true) + `<div class="body" style="padding-top:4px">
     <h2 class="t" style="text-align:center">${esc(T('privet_zagolovok'))}</h2>
-    <div class="prose">${P(T('privet_tekst'))}</div>
+    <div class="audiocard"><div class="ah"><img class="av" src="img/gulnara.jpg" alt=""><div><small>Аудиопослание</small><b>Гульнара Хакимова</b></div></div>
+      ${privUrl ? pleerHtml('plp') : '<p class="sub" style="margin:10px 0 2px">Аудиопослание скоро появится. Путешествие можно начать уже сейчас</p>'}</div>
+    <div class="prose" style="margin-top:14px">${P(T('privet_tekst'))}</div>
     <button class="btn tur mt16" id="nach">${esc(T('privet_knopka'))}</button></div>`;
+  if (privUrl) pleerPodklyuchit('plp', privUrl, 'privet');
   $('#nach').onclick = () => { localStorage.setItem(SEEN(), '1'); go('den1'); };
 }
 function ekranDen1() {
@@ -409,11 +413,17 @@ function ekranStoyanka(id) {
       ${url ? pleerHtml('pl') : '<p class="sub" style="margin:10px 0 2px">Авторское аудио скоро появится. Диагностику можно пройти уже сейчас</p>'}</div>
     <div class="abrow"><div class="abbox a"><small>Моя точка А</small><b>сейчас</b></div><div class="abbox b"><small>Моя точка Б</small><b>как я хочу</b></div></div>
     <button class="btn tur mt8" id="dalee">${hotovy ? 'Изменить мои ответы' : st.gotovo ? 'Продолжить диагностику' : 'Перейти к диагностике'}</button>
+    <button class="btn ghost mt8" id="dalshe">Далее</button>
     <div class="qlist"><b>Вопросы стоянки</b>${qs.map((v, j) => `<button class="qrow" data-q="${v.id}"><span class="n">${j + 1}</span><span class="t">${esc(v.nazvanie)}</span><span class="s ${zapolnenoQ(v.id) ? 'ok' : ''}">${zapolnenoQ(v.id) ? '✓' : '→'}</span></button>`).join('')}</div>
   </div>`;
   if (url) pleerPodklyuchit('pl', url, 'audio:' + id);
   $('#nazad').onclick = () => go('karta');
   $('#dalee').onclick = () => go('vopros/' + pervyy);
+  $('#dalshe').onclick = () => {
+    if (!hotovy && !put().demo) return toast('Сначала ответь на вопросы этой стоянки');
+    const sl = S.k.rychagi[i + 1];
+    go(sl ? 'stoyanka/' + sl.id : 'karta');
+  };
   APP().querySelectorAll('.qrow').forEach(b => b.onclick = () => go('vopros/' + b.dataset.q));
 }
 function zapolnenoQ(qid, raund = '1') { const o = S.st.otvety[raund][qid]; return !!o && o.sa != null && (raund === '2' || o.sb != null); }
@@ -520,7 +530,7 @@ function ekranVopros(qid, raund) {
     const st = bufB;
     const nazvanie = tochka === 'a' ? 'Моя точка А' : 'Моя точка Б';
     const chipsSt = h('div', {class: 'stchips'});
-    const statuses = [...(mogutOstavit ? [['ostavit', 'Оставить как сейчас']] : []), ['neznayu', 'Не знаю'], ['neaktualno', 'Не актуально для меня']];
+    const statuses = [['neznayu', 'Не знаю']];
     const chipEls = {};
     const vse = () => { st.vals = st.vals || {}; };
     const risuyVvod = () => {
@@ -585,8 +595,8 @@ function ekranVopros(qid, raund) {
   const polny = (b) => b.status && (b.status !== 'ok' || v.polya.every(p => polnoPole(p, b.vals[p.id])));
   $('#next').onclick = async e => {
     const A = buf.a, B = buf.b;
-    if (!polny(A)) { $('#err').textContent = A.status === 'ok' ? 'В точке А заполни все поля' : 'В точке А выбери ответ или отметь «не знаю» либо «не актуально»'; return; }
-    if (raund === 1 && A.status !== 'neaktualno' && !polny(B)) { $('#err').textContent = B.status === 'ok' ? 'В точке Б заполни все поля' : 'В точке Б выбери ответ или отметь «не знаю», «не актуально» либо «оставить как сейчас»'; return; }
+    if (!polny(A)) { $('#err').textContent = A.status === 'ok' ? 'В точке А заполни все поля' : 'В точке А выбери ответ или отметь «не знаю»'; return; }
+    if (raund === 1 && A.status !== 'neaktualno' && !polny(B)) { $('#err').textContent = B.status === 'ok' ? 'В точке Б заполни все поля' : 'В точке Б выбери ответ или отметь «не знаю»'; return; }
     $('#err').textContent = '';
     e.target.disabled = true;
     const bylDen1 = !!put().den1, bylaStoyanka = stopDone(l.id);
@@ -741,7 +751,6 @@ function ekranVebinar() {
     <p class="sub">Длительность: ${esc(v.dlitelnost)} · можно смотреть в любое время и возвращаться</p>
     ${plr}
     ${emb || (!faylVideo && url) ? `<button class="btn ghost mt12" id="gotov">Я посмотрела вебинар</button>` : ''}
-    <div class="qs" style="margin-top:14px"><b>О чём вебинар</b><ol>${(v.struktura || []).map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
     <div class="card" style="background:var(--gold-soft);border:0"><h3 style="font-family:var(--serif);font-size:22px">${esc(T('posle_vebinara_zagolovok'))}</h3>
       <div class="prose sm">${P(T('posle_vebinara'))}</div>
       <button class="btn tur mt8" id="dalee">${esc(T('posle_vebinara_knopka'))}</button></div>
@@ -1043,8 +1052,6 @@ function ekranBis() {
     <div class="biscover"><small>Авторская программа Гульнары Хакимовой</small><h2>${esc(b.nazvanie)}</h2><span>Тело · Ум · Душа</span></div>
     <h2 class="t">${esc(b.zagolovok_perehoda)}</h2>
     <div class="prose">${P(b.perehod)}</div>
-    <div class="minihead">Паспорт программы</div>
-    <div class="ptab">${(b.passport || []).map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>
     <h2 class="t" style="margin-top:22px">${esc(b.oyfer_zagolovok)}</h2>
     <p class="lead">${esc(b.oyfer_podzagolovok)}</p>
     <p class="txt">${esc(b.oyfer_dlya)}</p>

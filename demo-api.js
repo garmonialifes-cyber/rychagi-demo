@@ -5,7 +5,7 @@
 (function () {
   const K = window.__KONTENT;                       // расшифрованный контент: рычаги, вопросы, привычки, тексты, вебинар, медитация, БИС
   const KEY = 'rg_demo_v2';
-  const SOGLASIE_VER = '2026-11-24';
+  const SOGLASIE_VER = '2026-12-03';
   const SA = ['ok', 'neznayu', 'neaktualno'];
   const SB = SA.concat(['ostavit']);
   const TZ = 'Europe/Moscow';
@@ -316,7 +316,7 @@ function chislo(x) { const f = Number(x); return f === Math.trunc(f) ? Math.trun
   }
   function pozitsiya(d) {
     const klyuch = String(d.klyuch || '');
-    if (!(klyuch === 'vebinar' || klyuch === 'meditaciya' || (klyuch.startsWith('audio:') && K.rychagi.some(r => r.id === klyuch.slice(6))))) return err(400, 'Неизвестное аудио');
+    if (!(klyuch === 'vebinar' || klyuch === 'meditaciya' || klyuch === 'privet' || (klyuch.startsWith('audio:') && K.rychagi.some(r => r.id === klyuch.slice(6))))) return err(400, 'Неизвестное аудио');
     let sek = parseInt(d.sek, 10); if (!isFinite(sek)) sek = 0;
     sek = Math.max(0, Math.min(sek, 6 * 3600));
     DB.pozicii[klyuch] = sek;
