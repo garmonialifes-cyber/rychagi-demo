@@ -14,6 +14,34 @@
   const CHASTOTY_TIP = {standart: ['den', 'n5', 'n3', 'n1'], neskolko_v_den: ['d3', 'd2', 'd5', 'den'], nedelya: ['n1'], mesyac: ['m1']};
   const BEZ_SOGLASIYA = ['/api/soglasie', '/api/udalit-sebya'];
 
+  // ---------- аудио: файлы лежат на сайте зашифрованными, в браузере расшифровываются тем же кодом доступа ----------
+  const b64b = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  let _akey = null;
+  const audioKlyuch = () => _akey || (_akey = (async () => {
+    const kod = localStorage.getItem('rg_kod');
+    if (!kod) throw new Error('нет кода');
+    const m = await (await fetch('audio/meta.json', {cache: 'no-cache'})).json();
+    const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(kod), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({name: 'PBKDF2', salt: b64b(m.s), iterations: m.n, hash: 'SHA-256'}, km, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
+  })());
+  const _audioUrl = {};
+  const audioBlob = name => _audioUrl[name] || (_audioUrl[name] = (async () => {
+    const [key, buf] = await Promise.all([audioKlyuch(), fetch('audio/' + name + '.enc').then(r => { if (!r.ok) throw new Error('нет файла'); return r.arrayBuffer(); })]);
+    const iv = new Uint8Array(buf, 0, 12);
+    const pt = await crypto.subtle.decrypt({name: 'AES-GCM', iv}, key, new Uint8Array(buf, 12));
+    return URL.createObjectURL(new Blob([pt], {type: 'audio/mp4'}));
+  })());
+  window.rgNewAudio = function (url) {
+    const a = new Audio();
+    const m = /^\/media\/([A-Za-z0-9._-]+)$/.exec(String(url));
+    if (!m) { a.src = url; return a; }
+    const igrat = a.play.bind(a);
+    const gotovo = audioBlob(m[1]).then(u => { a.src = u; });
+    gotovo.catch(() => { if (a.onerror) a.onerror(); });
+    a.play = () => gotovo.then(() => igrat());
+    return a;
+  };
+
   // ---------- хранилище ----------
   const pusto = () => ({u: null, vhod: false, otvety: {1: {}, 2: {}}, priv: [], pozicii: {}, otm: [], otmPriv: []});
   let DB;
@@ -316,7 +344,7 @@ function chislo(x) { const f = Number(x); return f === Math.trunc(f) ? Math.trun
   }
   function pozitsiya(d) {
     const klyuch = String(d.klyuch || '');
-    if (!(klyuch === 'vebinar' || klyuch === 'meditaciya' || klyuch === 'privet' || (klyuch.startsWith('audio:') && K.rychagi.some(r => r.id === klyuch.slice(6))))) return err(400, 'Неизвестное аудио');
+    if (!(klyuch === 'vebinar' || klyuch === 'meditaciya' || klyuch === 'privet' || (klyuch.startsWith('audio:') && K.rychagi.some(r => r.id === klyuch.slice(6))) || (klyuch.startsWith('praktika:') && K.rychagi.some(r => r.id === klyuch.slice(9))))) return err(400, 'Неизвестное аудио');
     let sek = parseInt(d.sek, 10); if (!isFinite(sek)) sek = 0;
     sek = Math.max(0, Math.min(sek, 6 * 3600));
     DB.pozicii[klyuch] = sek;

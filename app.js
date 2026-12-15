@@ -356,19 +356,21 @@ function ekranKarta() {
 }
 
 // ---------- аудиоплеер: воспроизведение, пауза, перемотка, длительность, повтор, позиция ----------
-let zvuk = null, zvukT = 0;
-function stopZvuk() { if (zvuk) { try { const z = zvuk; zvuk = null; z.onerror = z.onplay = z.onpause = z.ontimeupdate = z.onended = null; if (z.currentTime > 1 && !z.ended && z.__klyuch) sohranitPoziciyu(z.__klyuch, z.currentTime); z.pause(); } catch (e) {} zvuk = null; } }
+let zvuk = null, zvukDop = null, zvukT = 0;
+function ostanovit(z) { try { z.onerror = z.onplay = z.onpause = z.ontimeupdate = z.onended = null; if (z.currentTime > 1 && !z.ended && z.__klyuch) sohranitPoziciyu(z.__klyuch, z.currentTime); z.pause(); } catch (e) {} }
+function stopZvuk() { const z = zvuk, d = zvukDop; zvuk = zvukDop = null; if (z) ostanovit(z); if (d) ostanovit(d); }
 window.addEventListener('hashchange', stopZvuk);
 const mmss = s => isFinite(s) && s >= 0 ? Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0') : '—';
 function sohranitPoziciyu(klyuch, sek, extra) {
   S.st.pozicii[klyuch] = Math.floor(sek);
   api('/api/pozitsiya', {klyuch, sek: Math.floor(sek), ...(extra || {})}).catch(() => {});
 }
-function pleer({url, klyuch, play, pos, cur, dur, rew, sun, naPlay}) {
+function pleer({url, klyuch, play, pos, cur, dur, rew, sun, naPlay, dop}) {
   url = safeUrl(url);
   if (!url) return;
-  stopZvuk();
-  const a = zvuk = new Audio(url);
+  if (!dop) stopZvuk();
+  const a = rgNewAudio(url);
+  if (dop) zvukDop = a; else zvuk = a;
   a.__klyuch = klyuch;
   a.preload = 'metadata';
   const saved = (S.st.pozicii || {})[klyuch] || 0;
@@ -378,7 +380,7 @@ function pleer({url, klyuch, play, pos, cur, dur, rew, sun, naPlay}) {
     upd();
   };
   a.ontimeupdate = () => { upd(); if (Date.now() - zvukT > 15000) { zvukT = Date.now(); sohranitPoziciyu(klyuch, a.currentTime); } };
-  a.onplay = () => { play.textContent = '❚❚'; play.setAttribute('aria-label', 'Пауза'); if (sun) sun.classList.add('igraet'); if (naPlay) naPlay(); };
+  a.onplay = () => { const drugoy = dop ? zvuk : zvukDop; if (drugoy && !drugoy.paused) drugoy.pause(); play.textContent = '❚❚'; play.setAttribute('aria-label', 'Пауза'); if (sun) sun.classList.add('igraet'); if (naPlay) naPlay(); };
   a.onpause = () => { play.textContent = '▶'; play.setAttribute('aria-label', 'Слушать'); if (sun) sun.classList.remove('igraet'); if (a.currentTime > 1) sohranitPoziciyu(klyuch, a.currentTime); };
   a.onended = () => { play.textContent = '▶'; if (sun) sun.classList.remove('igraet'); sohranitPoziciyu(klyuch, 0); };
   a.onerror = () => toast('Не получилось загрузить аудио. Проверь интернет');
@@ -392,8 +394,8 @@ function pleerHtml(id, dark) {
     <div class="pl-mid"><input type="range" id="${id}-pos" min="0" max="100" step="0.1" value="0" aria-label="Перемотка"><div class="pl-t"><span id="${id}-cur">0:00</span><span id="${id}-dur">—</span></div></div>
     <button class="rew" id="${id}-rew" aria-label="Слушать сначала" title="Слушать сначала">↺</button></div>`;
 }
-function pleerPodklyuchit(id, url, klyuch) {
-  pleer({url, klyuch, play: $('#' + id + '-play'), pos: $('#' + id + '-pos'), cur: $('#' + id + '-cur'), dur: $('#' + id + '-dur'), rew: $('#' + id + '-rew')});
+function pleerPodklyuchit(id, url, klyuch, dop) {
+  pleer({url, klyuch, dop, play: $('#' + id + '-play'), pos: $('#' + id + '-pos'), cur: $('#' + id + '-cur'), dur: $('#' + id + '-dur'), rew: $('#' + id + '-rew')});
 }
 
 // ---------- стоянка ----------
@@ -403,7 +405,7 @@ function stoyankaNav(l, i, hrefNazad) {
 }
 function ekranStoyanka(id) {
   const l = L(id), i = S.k.rychagi.indexOf(l), qs = qOf(id), o1 = S.st.otvety['1'], st = lstate(id);
-  const url = safeUrl((l.golos || {}).url);
+  const url = safeUrl((l.golos || {}).url), purl = safeUrl((l.praktika || {}).url);
   const pervyy = (qs.find(v => !o1[v.id] || o1[v.id].sa == null) || qs[0]).id;
   const hotovy = st.gotovo >= st.vsego;
   APP().innerHTML = `<div class="body">${stoyankaNav(l, i)}
@@ -411,12 +413,14 @@ function ekranStoyanka(id) {
     <h2 class="t">Стоянка №${i + 1} — ${esc(l.nazvanie)}</h2>
     <div class="audiocard"><div class="ah"><img class="av" src="img/gulnara.jpg" alt=""><div><small>Авторское аудио №${i + 1}</small><b>Гульнара Хакимова</b></div></div>
       ${url ? pleerHtml('pl') : '<p class="sub" style="margin:10px 0 2px">Авторское аудио скоро появится. Диагностику можно пройти уже сейчас</p>'}</div>
+    ${purl ? `<div class="audiocard"><div class="ah"><img class="av" src="img/gulnara.jpg" alt=""><div><small>Практика</small><b>${esc(l.praktika.nazvanie || 'Практика')}</b></div></div>${pleerHtml('plp')}</div>` : ''}
     <div class="abrow"><div class="abbox a"><small>Моя точка А</small><b>сейчас</b></div><div class="abbox b"><small>Моя точка Б</small><b>как я хочу</b></div></div>
     <button class="btn tur mt8" id="dalee">${hotovy ? 'Изменить мои ответы' : st.gotovo ? 'Продолжить диагностику' : 'Перейти к диагностике'}</button>
     <button class="btn ghost mt8" id="dalshe">Далее</button>
     <div class="qlist"><b>Вопросы стоянки</b>${qs.map((v, j) => `<button class="qrow" data-q="${v.id}"><span class="n">${j + 1}</span><span class="t">${esc(v.nazvanie)}</span><span class="s ${zapolnenoQ(v.id) ? 'ok' : ''}">${zapolnenoQ(v.id) ? '✓' : '→'}</span></button>`).join('')}</div>
   </div>`;
   if (url) pleerPodklyuchit('pl', url, 'audio:' + id);
+  if (purl) pleerPodklyuchit('plp', purl, 'praktika:' + id, true);
   $('#nazad').onclick = () => go('karta');
   $('#dalee').onclick = () => go('vopros/' + pervyy);
   $('#dalshe').onclick = () => {
