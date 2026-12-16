@@ -31,6 +31,42 @@
     const pt = await crypto.subtle.decrypt({name: 'AES-GCM', iv}, key, new Uint8Array(buf, 12));
     return URL.createObjectURL(new Blob([pt], {type: 'audio/mp4'}));
   })());
+  // видео вебинара: файл большой, поэтому качаем с показом процентов, расшифровываем и отдаём плееру как blob
+  const _videoUrl = {};
+  const videoBlob = (name, pokaz) => _videoUrl[name] || (_videoUrl[name] = (async () => {
+    const key = await audioKlyuch();
+    const r = await fetch('audio/' + name + '.enc');
+    if (!r.ok) throw new Error('нет файла');
+    const vsego = +r.headers.get('content-length') || 0;
+    let buf;
+    if (r.body && vsego) {
+      buf = new Uint8Array(vsego);
+      const rd = r.body.getReader();
+      let got = 0;
+      for (;;) {
+        const {done, value} = await rd.read();
+        if (done) break;
+        buf.set(value, got); got += value.length;
+        pokaz(Math.min(99, Math.floor(got * 100 / vsego)));
+      }
+    } else buf = new Uint8Array(await r.arrayBuffer());
+    pokaz(99);
+    const pt = await crypto.subtle.decrypt({name: 'AES-GCM', iv: buf.subarray(0, 12)}, key, buf.subarray(12));
+    return URL.createObjectURL(new Blob([pt], {type: 'video/mp4'}));
+  })());
+  window.rgVideoSrc = function (vid, url) {
+    const m = /^\/media\/([A-Za-z0-9._-]+)$/.exec(String(url));
+    if (!m) { vid.src = url; return; }
+    const st = document.createElement('p');
+    st.className = 'sub';
+    st.style.cssText = 'text-align:center;margin:8px 0';
+    st.textContent = 'Загружаю видео… 0%';
+    vid.insertAdjacentElement('afterend', st);
+    vid.style.opacity = '.4';
+    videoBlob(m[1], n => { st.textContent = 'Загружаю видео… ' + n + '%'; })
+      .then(u => { vid.src = u; vid.style.opacity = ''; st.remove(); })
+      .catch(() => { st.textContent = 'Видео не загрузилось. Обнови страницу и попробуй ещё раз'; });
+  };
   window.rgNewAudio = function (url) {
     const a = new Audio();
     const m = /^\/media\/([A-Za-z0-9._-]+)$/.exec(String(url));

@@ -745,7 +745,7 @@ function ekranVebinar() {
   const emb = !faylVideo && url ? vstavkaVideo(url) : '';
   let plr;
   if (!url) plr = `<div class="vplace"><b>Вебинар скоро появится</b><span>Видеозапись загрузит Гульнара. Дальше можно идти уже сейчас</span></div>`;
-  else if (faylVideo) plr = `<video id="vid" class="vid" controls playsinline preload="metadata" src="${esc(url)}"></video>`;
+  else if (faylVideo) plr = `<video id="vid" class="vid" controls playsinline preload="metadata"${window.rgVideoSrc ? '' : ` src="${esc(url)}"`}></video>`;
   else if (emb) plr = `<div class="vframe"><iframe src="${esc(emb)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy" title="Вебинар"></iframe></div>`;
   else plr = `<a class="btn gold" href="${esc(url)}" target="_blank" rel="noopener">Открыть вебинар</a>`;
   APP().innerHTML = `<div class="body">
@@ -762,6 +762,7 @@ function ekranVebinar() {
   $('#nazad').onclick = () => go('kabinet');
   $('#dalee').onclick = () => go(p.den2_otkryt ? 'den2' : 'karta');
   const vid = $('#vid');
+  if (vid && window.rgVideoSrc) window.rgVideoSrc(vid, url);
   if (vid) {
     const sv = (S.st.pozicii || {}).vebinar || 0;
     vid.onloadedmetadata = () => { if (sv > 5 && vid.duration && sv < vid.duration - 10) { vid.currentTime = sv; toast('Продолжаем с ' + mmss(sv)); } };
