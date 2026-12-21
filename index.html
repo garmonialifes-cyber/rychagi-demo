@@ -8,7 +8,7 @@
 <title>Рычаги счастья — демо</title>
 <link rel="icon" href="img/ikonka.svg" type="image/svg+xml">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="app.css?v=06345376">
+<link rel="stylesheet" href="app.css?v=43228442">
 </head>
 <body>
 <div class="app" id="app"><div class="body center"><div class="loader" aria-label="Загрузка"></div></div></div>
@@ -37,8 +37,8 @@
   }
   async function zapustit(k) {
     window.__KONTENT = k;
-    await skript('demo-api.js?v=06345376');
-    await skript('app.js?v=06345376');
+    await skript('demo-api.js?v=43228442');
+    await skript('app.js?v=43228442');
   }
   function forma(enc, oshibka) {
     app.innerHTML = '<div class="body" style="padding-top:64px"><h2 class="t">Демо «Рычагов счастья»</h2>' +
@@ -55,7 +55,7 @@
   }
   (async () => {
     let enc;
-    try { enc = await (await fetch('kontent.enc?v=06345376', {cache: 'no-cache'})).json(); }
+    try { enc = await (await fetch('kontent.enc?v=43228442', {cache: 'no-cache'})).json(); }
     catch (e) { app.innerHTML = '<div class="body center"><p class="sub">Не получилось загрузить страницу. Обнови её.</p></div>'; return; }
     const kod = localStorage.getItem('rg_kod');
     if (kod) { try { return await zapustit(await rasshifrovat(enc, kod)); } catch (e) { localStorage.removeItem('rg_kod'); } }
