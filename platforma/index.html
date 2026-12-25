@@ -639,7 +639,7 @@ function libCard(m,why){
     <h3><button type="button" data-act="libopen" data-id="${m.id}">${esc(m.title)}</button></h3>
     ${m.desc?`<p>${esc(m.desc)}</p>`:'<p class="empty">Описание добавит Гульнара.</p>'}
     <div class="pl" data-pl="${m.id}" data-sec="${m.sec_total}"><button class="pb" type="button" data-act="play" data-id="${m.id}" data-sec="${m.sec_total}" aria-label="Слушать: ${esc(m.title)}"></button><div class="info"><small>${m.kind==='efir'?'эфир':'слушать'}</small><div class="bar"><i></i></div></div>
-    <button type="button" class="fav" data-act="fav" data-id="${m.id}" aria-pressed="${!!S.fav[m.id]}" aria-label="Добавить на мою полку: ${esc(m.title)}">${svg('M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z')}</button></div>
+    <button type="button" class="fav" data-act="fav" data-id="${m.id}" aria-pressed="${!!S.fav[m.id]}" aria-label="Добавить в мои любимые: ${esc(m.title)}">${svg('M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z')}</button></div>
    </div></article>`;
 }
 const shelf=(title,note,cards,icon)=>`<section class="shelf"><div class="shelf-h">${icon?`<span class="shelf-i">${svg(icon)}</span>`:''}<h2>${title}</h2><span>${note}</span></div><div class="lgrid">${cards}</div></section>`;
@@ -648,7 +648,7 @@ function medList(){
   if(filtered){
     const res=findLib();
     const sleep=libF.need==='relax'||/уснуть|засып|засну|бессон|сон|спать|сплю/.test(norm(libF.q));
-    const head=res.length?`Подобрали ${plural(res.length,'практику','практики','практик')}`:(libF.fav?'На вашей полке пока пусто':'Ничего не нашлось');
+    const head=res.length?`Подобрали ${plural(res.length,'практику','практики','практик')}`:(libF.fav?'Любимых медитаций пока нет':'Ничего не нашлось');
     return `<div class="found" role="status"><b>${head}</b><button type="button" class="reset" data-act="libreset">Показать всю библиотеку</button></div>
     ${sleep&&res.length?'<p class="hint">Отдельной практики для сна в библиотеке пока нет, здесь расслабляющие.</p>':''}
     ${res.length?`<div class="lgrid">${res.map(o=>libCard(o.m,o.why)).join('')}</div>`:`<p class="hint">${libF.fav?'Нажмите на сердечко у практики, и она появится здесь.':'Попробуйте другое слово или выберите, что вам сейчас нужно, выше.'}</p>`}`;
@@ -670,7 +670,7 @@ function vMed(){
   </header>
   <div class="lib-tools">
    <div class="seg" role="group" aria-label="Длительность">${DUR.map(([k,t])=>`<button type="button" data-act="dur" data-t="${k}" aria-pressed="${libF.dur===k}">${t}</button>`).join('')}</div>
-   <button type="button" class="myshelf" data-act="myshelf" aria-pressed="${libF.fav}">♥ Моя полка</button>
+   <button type="button" class="myshelf" data-act="myshelf" aria-pressed="${libF.fav}">♥ Мои любимые медитации</button>
   </div>
   <nav class="secs" aria-label="Разделы библиотеки">${SEC.map(s=>`<button type="button" data-act="sec" data-t="${s[0]}" aria-pressed="${libF.sec===s[0]}">${svg(s[2])}<span>${s[1]}</span><i>${LIB.filter(m=>m.sec===s[0]).length}</i></button>`).join('')}</nav>
   <div id="medlist">${medList()}</div>
@@ -687,7 +687,7 @@ function paintLib(){
 }
 function libAct(a,t){
   if(a==='libopen')return openLib(t.dataset.id);
-  if(a==='fav'){const id=t.dataset.id;if(S.fav[id])delete S.fav[id];else S.fav[id]=1;save();if(libF.fav)paintLib();else $$(`.fav[data-id="${id}"]`).forEach(b=>b.setAttribute('aria-pressed',!!S.fav[id]));toast(S.fav[id]?'Добавлено на вашу полку':'Убрано с вашей полки');return}
+  if(a==='fav'){const id=t.dataset.id;if(S.fav[id])delete S.fav[id];else S.fav[id]=1;save();if(libF.fav)paintLib();else $$(`.fav[data-id="${id}"]`).forEach(b=>b.setAttribute('aria-pressed',!!S.fav[id]));toast(S.fav[id]?'Добавлено в любимые':'Убрано из любимых');return}
   if(a==='need'){libF.need=libF.need===t.dataset.t?'':t.dataset.t;libF.q='';$('#medi').value=''}
   else if(a==='dur')libF.dur=t.dataset.t;
   else if(a==='sec')libF.sec=libF.sec===t.dataset.t?'':t.dataset.t;
