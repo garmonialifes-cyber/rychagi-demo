@@ -2,8 +2,8 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
 <title>Платформа Гульнары Хакимовой · прототип</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c6a14a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -341,12 +341,8 @@ body.gold{background:linear-gradient(180deg,#f6e9c6 0,#fbf5e6 460px,#fbf6ea 100%
 <div class="app">
   <aside class="side">
     <div class="brand"><div class="logo" aria-hidden="true">Г</div><div><b>Гульнара Хакимова</b><small>платформа · прототип</small></div></div>
-    <div class="role" role="group" aria-label="Режим просмотра">
-      <button type="button" data-role="user" aria-pressed="true">Участница</button>
-      <button type="button" data-role="admin" aria-pressed="false">Гульнара</button>
-    </div>
     <nav class="nav" id="nav" aria-label="Разделы"></nav>
-    <div class="side-foot"><b>Прототип.</b> Оплата и аудио библиотеки не подключены. Составлено по разговору Светланы и Гульнары от 18.12.2026 и каналу с медитациями.</div>
+    <div class="side-foot"><b>Прототип.</b> Оплата и аудио библиотеки пока не подключены.</div>
   </aside>
   <main id="main" tabindex="-1"></main>
 </div>
@@ -390,72 +386,71 @@ const IC={
 };
 const ico=n=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
 
-/* ---------- данные линейки (из разговора 18.12.2026) ---------- */
+/* ---------- программы ---------- */
 const P={
- game:{ghost:1,kind:'Вход · идея',name:'Бесплатная тропа',price:'бесплатно',meta:'Игра «Карта моего счастья»: 10–15 минут, первый результат сразу',
-   who:'Новые люди из постов, эфиров и рекламы',format:'Короткий маршрут в игре: замер, выбор темы, одно действие',dur:'10–15 минут',role:'Единая точка входа вместо разрозненных ссылок',status:'Из концепции от 15.12.2026. В разговоре 18.12 не обсуждалась',next:'Решить, нужна ли игра как оболочка или достаточно приложения «Рычаги счастья»',ask:['Остаётся ли идея игры в планах на 2027 год']},
- content:{entry:1,kind:'Вход',name:'Контент и эфиры',price:'бесплатно',meta:'Telegram-канал, YouTube, эфиры, ритуалы',
-   who:'Подписчики и новая аудитория',format:'Посты, видео, живые эфиры, тест',dur:'постоянно',role:'Приводит людей в первую покупку',status:'Telegram-канал устарел и «скучный», по словам Гульнары. YouTube только начат. В соцсети выходить она не любит',next:'Переписать Telegram-канал в стиле «Рычагов счастья»: тот же визуал, те же схемы',ask:['Кто ведёт контент после ухода от прежней схемы','Какие площадки оставляем']},
- diag:{ghost:1,kind:'Из прежних материалов',name:'Диагностическая консультация',price:'5 000 ₽',meta:'Из бренд-бука 15.12.2026',
-   who:'Тем, кому нужен личный разбор до выбора программы',format:'Индивидуальная консультация',dur:'1 встреча',role:'Мост к индивидуальным программам',status:'В разговоре 18.12 не упоминалась. Место в линейке не подтверждено',next:'Спросить, остаётся ли продукт',ask:['Оставляем ли диагностику и как она связана с Трансформацией']},
- ryc:{kind:'Входной продукт · трипвайр',name:'Рычаги счастья',price:'2 990 ₽',priceNote:'В разговоре Гульнара назвала диапазон 1 000–3 000 ₽',meta:'3 дня · приложение · 9 рычагов · карта и план',
-   who:'Все, кто пришёл из контента, эфиров, рекламы',format:'Приложение: 9 рычагов, 32 парных вопроса, круговая карта, 63 привычки, план, вебинар на 29 минут, медитация «Активация талантов»',dur:'3 дня',role:'Первая покупка. Из неё человек идёт во флагман «Богатые и счастливые»',status:'Готово. Приложение работает на временном сервере, подготовлен перенос на сервер Гульнары',next:'После паспорта предложить «Богатые и счастливые». Переписать визуал канала под ту же схему',ask:['Ссылка оплаты','Срок доступа к приложению']},
- act:{ghost:1,kind:'Из прежних материалов',name:'Активатор',price:'1 990 ₽ / мес',meta:'Подписка на практики',
-   who:'Тем, кто хочет держать практику между программами',format:'Библиотека практик, ежемесячное обновление',dur:'ежемесячно',role:'Повторная выручка и удержание',status:'Из концепции игры. В разговоре 18.12 не упоминался',next:'Решить, нужна ли подписка. Платформа уже содержит библиотеку практик',ask:['Оставляем ли подписку и что в неё входит']},
- rost:{ghost:1,kind:'Из прежних материалов',name:'Рост',price:'990 ₽',meta:'Два марафона по 990 ₽',
-   who:'Из бренд-бука: тем, кто хочет двигаться дальше без большой программы',format:'Марафоны',dur:'—',role:'Ступень между входом и флагманом (по бренд-буку)',status:'Роль и ступень не уточнены',next:'Спросить место «Роста» в линейке',ask:['Отдельный ли это продукт и на какой ступени']},
- bis:{flag:1,kind:'Флагман',name:'Богатые и счастливые',price:'47 500 ₽',priceNote:'Цена записи. Раньше вживую стоило 111 000 ₽. Гульнара хочет оставить 47 500 ₽',meta:'7 дней · запись + 2 живых вебинара · отчёты каждый день',
-   who:'Выпускницы «Рычагов счастья» и подписчики',format:'Запись из 7 видео («ключей») плюс живой «нулевой» входной вебинар и вебинар с индивидуальными ченнелингами. Каждый день: тело, настрой, медитация, разбор. Ежедневный отчёт: сон до 22:00, без кофеина, мяса и сахара, прогулка, движение, «рыбалка мыслей». Книга 5D как методичка',dur:'7 дней (в приложении сейчас «28 дней»: 7 + 21 день внедрения, уточнить)',role:'Главная выручка и вход во все дорогие программы',status:'Старая форма, по словам Гульнары, устарела, и она стесняется её продавать. Нужно переписать и перезаписать. Идея: в январе провести 7 дней вживую в мини-группе и записать',next:'Перезапись 7 видео, переупаковка в стиле «Рычагов счастья», платформа',ask:['7 дней или 7 + 21 день','Как часто живые вебинары','Срок доступа']},
- fin:{kind:'Групповая программа',name:'Финансовая психология',price:'190 000 ₽',priceNote:'Сейчас 166 000 ₽. Гульнара хочет поднять до 190 000 ₽ (+24 000 ₽, +14,5%)',meta:'2 месяца · 16 встреч · мини-группа',
-   who:'Эксперты, у кого главный рычаг — деньги и дело',format:'16 встреч в мини-группе: терапии, сессии, лекции, гипноз. Групповая и индивидуальная работа',dur:'2 месяца',role:'Следующая ступень после «Богатые и счастливые» (ветка про деньги)',status:'Программу переписывают: групповые и индивидуальные сессии. Новая цена пока не введена',next:'Дописать программу, определить дату новой цены',ask:['С какого потока цена 190 000 ₽']},
- biz:{kind:'Индивидуально',name:'Бизнес',price:'330 000 ₽ / мес',priceNote:'Обычно 3 месяца: 3 × 330 000 = 990 000 ₽',meta:'Сопровождение на бизнес · род и стратегическая сессия',
-   who:'Предприниматели и эксперты, которым нужна личная работа на бизнес',format:'Индивидуальное сопровождение: род, стратегическая сессия, сборка всего вместе',dur:'1–3 месяца',role:'Дорогая ступень после флагмана',status:'Работает. Эти клиенты не входят в расчёт доли сотрудника',next:'Показать на платформе как заявку, без самостоятельной покупки',ask:['Как принимать заявки и кто делает первичный отбор']},
- tr:{kind:'Индивидуально',name:'Трансформация',price:'60 000 ₽ / час',priceNote:'Раз в неделю по часу = 4 × 60 000 = 240 000 ₽ в месяц. По 2 часа — больше',meta:'Месяц · 2–3 часа в неделю · домашка · поддержка в чате',
-   who:'Тем, кому нужна личная работа: отношения, здоровье, деньги',format:'Месяц индивидуальной работы: встречи раз в неделю, домашнее задание, поддержка в чате между встречами включена',dur:'1 месяц',role:'Личная программа после флагмана',status:'В бренд-буке от 15.12 значилась как «Программа трансформации 60 000 ₽». Из разговора следует, что 60 000 ₽ — цена часа',next:'Поправить бренд-бук: цена за час, а не за программу',ask:['Подтвердить: 60 000 ₽ за час']},
- smpk:{kind:'Обучение методу',name:'СМПК',price:'266 000 ₽ *',priceNote:'В записи «266 ценников»: вероятно, 266 000 ₽. Название «СМПК» расшифровка могла исказить',meta:'3–4 месяца · обучение методу Гульнары',
-   who:'Те, кто хочет научиться работать по её методу',format:'Обучение: как Гульнара работает',dur:'3–4 месяца',role:'Путь из клиента в практика',status:'Работает. Это отдельная ветка, не часть пути участницы',next:'Уточнить название и цену',ask:['Точное название программы','Подтвердить цену']},
- upr:{ghost:1,kind:'Из прежних материалов',name:'Управление реальностью',price:'по формату',meta:'Тренинг онлайн или на выезде',
-   who:'Премиальная аудитория',format:'Тренинг',dur:'—',role:'Премиум (по концепции от 15.12)',status:'В разговоре 18.12 не упоминался',next:'Спросить, продолжается ли',ask:['Остаётся ли в линейке']}
+ "ryc": {
+  "name": "Рычаги счастья",
+  "price": "2 990 ₽",
+  "meta": "3 дня · приложение · 9 рычагов · карта и план",
+  "format": "Приложение: 9 рычагов, 32 парных вопроса, круговая карта, 63 привычки, план, вебинар на 29 минут, медитация «Активация талантов»",
+  "dur": "3 дня"
+ },
+ "bis": {
+  "name": "Богатые и счастливые",
+  "price": "47 500 ₽",
+  "meta": "7 дней · запись + 2 живых вебинара · отчёты каждый день",
+  "format": "Запись из 7 видео («ключей») плюс живой «нулевой» входной вебинар и вебинар с индивидуальными ченнелингами. Каждый день: тело, настрой, медитация, разбор. Ежедневный отчёт: сон до 22:00, без кофеина, мяса и сахара, прогулка, движение, «рыбалка мыслей». Книга 5D как методичка",
+  "dur": "7 дней"
+ },
+ "fin": {
+  "name": "Финансовая психология",
+  "price": "190 000 ₽",
+  "meta": "2 месяца · 16 встреч · мини-группа",
+  "format": "16 встреч в мини-группе: терапии, сессии, лекции, гипноз. Групповая и индивидуальная работа",
+  "dur": "2 месяца"
+ },
+ "biz": {
+  "name": "Бизнес",
+  "price": "330 000 ₽ / мес",
+  "meta": "Сопровождение на бизнес · род и стратегическая сессия",
+  "format": "Индивидуальное сопровождение: род, стратегическая сессия, сборка всего вместе",
+  "dur": "1–3 месяца"
+ },
+ "tr": {
+  "name": "Трансформация",
+  "price": "60 000 ₽ / час",
+  "meta": "Месяц · 2–3 часа в неделю · домашка · поддержка в чате",
+  "format": "Месяц индивидуальной работы: встречи раз в неделю, домашнее задание, поддержка в чате между встречами включена",
+  "dur": "1 месяц"
+ },
+ "smpk": {
+  "name": "СМПК",
+  "price": "Цена уточняется",
+  "meta": "3–4 месяца · обучение методу Гульнары",
+  "format": "Обучение: как Гульнара работает",
+  "dur": "3–4 месяца"
+ }
 };
-const NODES=[
- ['game',20,60,230,160],['content',20,245,230,175],['diag',20,440,230,140],
- ['ryc',330,210,250,180],['act',330,430,250,120],['rost',330,580,250,100],
- ['bis',670,150,290,250],['smpk',670,470,290,150],
- ['fin',1060,20,290,170],['biz',1060,215,290,170],['tr',1060,410,290,190],['upr',1060,625,290,95]
-];
-const EDGES=[['content','ryc','эфиры, посты'],['game','ryc','покупка'],['ryc','bis','паспорт'],
- ['bis','fin','деньги'],['bis','biz','бизнес'],['bis','tr','личная работа'],['bis','smpk','хотят учиться методу',1],['ryc','act','держать практику',1]];
 
 /* ---------- маршруты ---------- */
-const NAV={
- user:[['home','Главная','home'],['programmy','Программы','grid'],['bis','Богатые и счастливые','sun'],['meditacii','Золотая библиотека','head'],['efiry','Записи эфиров','play'],['pomoshnik','Помощник','chat']],
- admin:[['karta','Карта линейки','map'],['obsudili','Что обсудили','doc'],['put','Путь и деньги','chart'],['dostupy','Доступы','lock'],['idei','Идеи упаковки','spark']]
-};
-const DEF={user:'home',admin:'karta'};
+const NAV=[['home','Главная','home'],['programmy','Программы','grid'],['meditacii','Золотая библиотека','head'],['rychagi','Рычаги счастья','map'],['bis','Богатые и счастливые','sun'],['efiry','Записи эфиров','play'],['pomoshnik','Помощник','chat']];
 function parse(){const h=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);return{name:h[0]||'',arg:h[1]}}
-function roleOf(n){return NAV.admin.some(x=>x[0]===n)?'admin':'user'}
 function go(h){location.hash='#/'+h}
-
 function renderNav(r){
-  $$('.role button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===S.role));
-  $('#nav').innerHTML=NAV[S.role].map(([k,t,i])=>`<a href="#/${k}" ${k===r.name?'aria-current="page"':''}>${ico(i)}<span>${t}</span></a>`).join('');
+  $('#nav').innerHTML=NAV.map(([k,t,i])=>`<a href="#/${k}" ${k===r.name?'aria-current="page"':''}>${ico(i)}<span>${t}</span></a>`).join('');
 }
 function render(){
   const r=parse();
-  if(r.name&&NAV.user.concat(NAV.admin).some(x=>x[0]===r.name)){S.role=roleOf(r.name)}
-  else {return go(DEF[S.role])}
+  if(!NAV.some(x=>x[0]===r.name))return go('home');
   save();renderNav(r);
-  const v={home:vHome,programmy:vProg,bis:vBis,meditacii:vMed,efiry:vEf,pomoshnik:vHelp,karta:vKarta,obsudili:vObs,put:vPut,dostupy:vDost,idei:vIdei}[r.name];
+  const v={home:vHome,programmy:vProg,meditacii:vMed,rychagi:vRych,bis:vBis,efiry:vEf,pomoshnik:vHelp}[r.name];
   document.body.classList.toggle('gold',r.name==='meditacii');
   const m=$('#main');m.innerHTML=v(r);
-  document.title=(NAV[S.role].find(x=>x[0]===r.name)||[0,'Платформа'])[1]+' · Платформа Гульнары Хакимовой';
+  document.title=NAV.find(x=>x[0]===r.name)[1]+' · Платформа Гульнары Хакимовой';
   window.scrollTo(0,0);
-  if(r.name==='karta')initBoard();
-  if(r.name==='put')initCalc();
   if(r.name==='pomoshnik')initHelp();
   paintPlayers();
 }
-
 /* ---------- плеер-демо ---------- */
 let playing=null;
 function player(id,title,min,sub){
@@ -519,7 +514,7 @@ function vHome(){
   const done=Object.keys(S.reports).length;
   return `<div class="head"><div class="kicker">Добрый день, Анна</div><h1>Ваш путь</h1><p class="lead">Здесь собрано всё, что вы проходите: программы, медитации, записи эфиров и помощник.</p></div>
   <div class="path">
-    <div class="step done"><small>Пройдено</small><b>Рычаги счастья</b><small>паспорт готов</small></div>
+    <a class="step done" href="#/rychagi" style="text-decoration:none;color:inherit"><small>Пройдено</small><b>Рычаги счастья</b><small>паспорт готов</small></a>
     <div class="step now"><small>Идёт сейчас</small><b>Богатые и счастливые</b><small>день ${S.cur} из 7</small></div>
     <div class="step"><small>Рекомендуем дальше</small><b>Финансовая психология</b><small>по вашему главному рычагу</small></div>
     <div class="step"><small>Личная работа</small><b>Трансформация</b><small>по заявке</small></div>
@@ -753,167 +748,25 @@ function initHelp(){
   $('#chatf').addEventListener('submit',e=>{e.preventDefault();const i=$('#chati');if(i.value.trim()){window.__ask(i.value.trim());i.value=''}});
 }
 
-/* ---------- Гульнара: карта линейки ---------- */
-function vKarta(){
-  const path=2990+47500+190000;
-  return `<div class="head"><div class="kicker">Для Гульнары</div><h1>Карта линейки</h1><p class="lead">Все продукты на одном поле. Двигайте поле, нажимайте на карточку, чтобы увидеть детали.</p></div>
-  <div class="kpis"><div class="kpi"><b>6</b><span>ступеней в живой линейке и 5 из прежних материалов</span></div><div class="kpi"><b>2 990 → 330 000</b><span>от входа до дорогой индивидуальной работы, ₽</span></div><div class="kpi"><b>${nf.format(path)} ₽</b><span>путь одного человека: Рычаги → БИС → Финансовая психология</span></div><div class="kpi"><b>10</b><span>вопросов к Гульнаре, <a href="#/obsudili">смотреть</a></span></div></div>
-  <div class="board-wrap" id="bw" aria-label="Карта линейки: поле можно двигать мышью или пальцем">
-   <div class="world" id="world"><svg class="edges" id="edges" width="1370" height="820" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#186e63"/></marker></defs></svg></div>
-   <div class="legend"><span><i style="background:var(--mint)"></i>вход</span><span><i style="background:var(--surface)"></i>продукт</span><span><i style="background:var(--forest);border-color:var(--gold)"></i>флагман</span><span><i style="border-style:dashed"></i>из прежних материалов</span></div>
-   <div class="bc"><button type="button" data-act="zoom" data-d="-1" aria-label="Уменьшить">−</button><button type="button" data-act="zoom" data-d="1" aria-label="Увеличить">+</button><button type="button" class="wide" data-act="fit">Вся карта</button></div>
-   <aside class="drawer" id="drawer" aria-label="Описание продукта"></aside>
-  </div>`;
+/* ---------- Рычаги счастья: переход в приложение ---------- */
+const APP_URL='https://garmonialifes-cyber.github.io/rychagi-demo/';
+function vRych(){
+  return `<div class="head"><div class="kicker">Первый шаг</div><h1>Рычаги счастья</h1><p class="lead">Три дня в приложении: вы увидите, где вы сейчас по девяти рычагам, выберете привычки и получите свой план.</p></div>
+  <div class="grid g3" style="margin-bottom:18px"><div class="card"><span class="chip">День 1</span><h3 style="margin-top:8px">Осознание</h3><p style="margin:0">Девять стоянок с аудио и вопросами, карта счастья и вебинар.</p></div><div class="card"><span class="chip">День 2</span><h3 style="margin-top:8px">Действие</h3><p style="margin:0">До трёх привычек и ваш маршрут к счастью.</p></div><div class="card"><span class="chip">День 3</span><h3 style="margin-top:8px">Ресурс</h3><p style="margin:0">Ресурсная медитация и итог пути.</p></div></div>
+  <p><a class="btn gold" href="${APP_URL}" target="_blank" rel="noopener">Открыть приложение ↗</a></p>
+  <p class="muted" style="font-size:14px">Приложение открывается в новой вкладке. Пока это показ, поэтому оно спрашивает код доступа.</p>`;
 }
-let view={s:1,x:0,y:0};
-function setView(){const w=$('#world');if(w)w.style.transform=`translate(${view.x}px,${view.y}px) scale(${view.s})`}
-function fit(){const b=$('#bw');if(!b)return;const W=b.clientWidth,H=b.clientHeight;view.s=Math.min((W-20)/1370,(H-20)/820,1.1);view.x=(W-1370*view.s)/2;view.y=(H-820*view.s)/2;setView()}
-function zoomAt(f,cx,cy){const b=$('#bw');const ns=Math.min(2.2,Math.max(.3,view.s*f));const k=ns/view.s;cx=cx??b.clientWidth/2;cy=cy??b.clientHeight/2;view.x=cx-(cx-view.x)*k;view.y=cy-(cy-view.y)*k;view.s=ns;setView()}
-function initBoard(){
-  const world=$('#world'),edges=$('#edges');
-  const pos={};
-  NODES.forEach(([id,x,y,w,h])=>{
-    pos[id]={x,y,w,h};const p=P[id];
-    const el=document.createElement('button');el.type='button';
-    el.className='node '+(p.flag?'flag':p.entry?'entry':p.ghost?'ghost':'');el.dataset.id=id;
-    el.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
-    el.innerHTML=`<span class="nk">${p.kind}</span><span class="nt">${p.name}</span><span class="np">${p.price}</span><span class="nm">${p.meta}</span>`;
-    el.setAttribute('aria-label',`${p.name}, ${p.price}`);
-    world.appendChild(el);
-  });
-  const band=document.createElement('div');band.className='node band';band.style.cssText='left:20px;top:745px;width:1330px;height:60px';
-  band.innerHTML='<span class="nt">Платформа</span><span class="nm">один вход, один кабинет, доступы по ступеням: уроки, медитации, записи эфиров, отчёты, ИИ-помощник</span>';world.appendChild(band);
-  edges.querySelectorAll('path').forEach(e=>e.remove());
-  EDGES.forEach(([a,b,label,dash])=>{
-    const A=pos[a],B=pos[b];let p1,p2,hz=true;
-    if(B.x>A.x+A.w-20){p1={x:A.x+A.w,y:A.y+A.h/2};p2={x:B.x,y:B.y+B.h/2}}
-    else if(B.y>A.y){hz=false;p1={x:A.x+A.w/2,y:A.y+A.h};p2={x:B.x+B.w/2,y:B.y}}
-    else{hz=false;p1={x:A.x+A.w/2,y:A.y};p2={x:B.x+B.w/2,y:B.y+B.h}}
-    const dx=(p2.x-p1.x)/2,dy=(p2.y-p1.y)/2;
-    const d=hz?`M${p1.x},${p1.y} C${p1.x+dx},${p1.y} ${p2.x-dx},${p2.y} ${p2.x},${p2.y}`:`M${p1.x},${p1.y} C${p1.x},${p1.y+dy} ${p2.x},${p2.y-dy} ${p2.x},${p2.y}`;
-    const path=document.createElementNS('http://www.w3.org/2000/svg','path');
-    path.setAttribute('d',d);path.setAttribute('fill','none');path.setAttribute('stroke','#186e63');path.setAttribute('stroke-width','2.2');path.setAttribute('marker-end','url(#ah)');
-    if(dash)path.setAttribute('stroke-dasharray','7 6');edges.appendChild(path);
-    const l=document.createElement('span');l.className='elabel';l.textContent=label;l.style.left=((p1.x+p2.x)/2)+'px';l.style.top=((p1.y+p2.y)/2)+'px';world.appendChild(l);
-  });
-  fit();
-  const bw=$('#bw');let drag=null;
-  bw.addEventListener('pointerdown',e=>{if(e.target.closest('.node,.bc,.drawer,.legend'))return;drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y};bw.setPointerCapture(e.pointerId);bw.classList.add('drag')});
-  bw.addEventListener('pointermove',e=>{if(!drag)return;view.x=drag.vx+e.clientX-drag.x;view.y=drag.vy+e.clientY-drag.y;setView()});
-  const end=()=>{drag=null;bw.classList.remove('drag')};bw.addEventListener('pointerup',end);bw.addEventListener('pointercancel',end);
-  bw.addEventListener('wheel',e=>{e.preventDefault();if(e.ctrlKey||e.metaKey){const r=bw.getBoundingClientRect();zoomAt(e.deltaY<0?1.1:.9,e.clientX-r.left,e.clientY-r.top)}else{view.x-=e.deltaX;view.y-=e.deltaY;setView()}},{passive:false});
-}
-function openDrawer(id){
-  const p=P[id];const dr=$('#drawer');
-  $$('.node').forEach(n=>n.classList.toggle('sel',n.dataset.id===id));
-  const row=(t,v)=>v?`<dt>${t}</dt><dd>${v}</dd>`:'';
-  dr.innerHTML=`<button class="x" type="button" data-act="closedrawer" aria-label="Закрыть">×</button><span class="chip ${p.ghost?'grey':'gold'}">${p.kind}</span><h2 style="margin-top:12px">${p.name}</h2><p style="font-weight:800;font-size:22px;color:var(--teal);margin:6px 0 0">${p.price}</p>${p.priceNote?`<p class="muted" style="font-size:14px">${p.priceNote}</p>`:''}<dl>${row('Для кого',p.who)}${row('Формат',p.format)}${row('Срок',p.dur)}${row('Роль в линейке',p.role)}${row('Состояние',p.status)}${row('Что дальше',p.next)}${p.ask?`<dt>Что уточнить</dt><dd><ul style="margin:0;padding-left:18px">${p.ask.map(a=>`<li>${a}</li>`).join('')}</ul></dd>`:''}</dl>`;
-  dr.classList.add('open');
-}
-/* ---------- Гульнара: что обсудили ---------- */
-const OPEN=[
- 'Общее название школы: «Академия счастья», «Финансовая психология» или «Деньги нового времени»? Люди приходят про деньги, а на деле за счастьем.',
- 'СМПК: точное название и цена. В записи «266 ценников», вероятно 266 000 ₽.',
- 'Финансовая психология: с какого потока цена 190 000 ₽ вместо 166 000 ₽?',
- 'Трансформация: 60 000 ₽ за час, а не за программу? Тогда бренд-бук нужно поправить.',
- '«Богатые и счастливые»: 7 дней или 7 дней и 21 день внедрения (в приложении «28 дней»)?',
- 'Как часто проходят живые вебинары (нулевой и с ченнелингами): к каждому потоку или раз в месяц?',
- 'Срок доступа к записи «Богатых и счастливых»: месяц, три месяца, навсегда?',
- 'Что с «Активатором» (1 990 ₽ в месяц), «Ростом» (990 ₽), диагностикой (5 000 ₽) и «Управлением реальностью»: оставляем или убираем?',
- 'Январская перезапись 7 дней вживую в мини-группе: даты, сколько человек, формат записи.',
- 'Кто сопровождает платформу после запуска: куратор и дежурный агент-сторож.'
-];
-function vObs(){
-  const rows=['ryc','bis','fin','biz','tr','smpk'];
-  return `<div class="head"><div class="kicker">Разговор 18.12.2026</div><h1>Что обсудили</h1><p class="lead">Расшифровка разговора Светланы и Гульнары сведена в линейку, цели и вопросы. Цифры взяты из записи.</p></div>
-  <h2 style="margin-bottom:12px">Линейка</h2>
-  <div class="tablewrap"><table><thead><tr><th>Продукт</th><th class="num">Цена</th><th>Формат</th><th>Срок</th></tr></thead><tbody>${rows.map(id=>{const p=P[id];return `<tr><td><b>${p.name}</b><br><span class="muted" style="font-size:13px">${p.kind}</span></td><td class="num"><b>${p.price}</b></td><td>${p.meta}</td><td>${p.dur.split('(')[0]}</td></tr>`}).join('')}</tbody></table></div>
-  <p class="muted" style="font-size:14px;margin-top:8px">Цены: 3 × 330 000 = 990 000 ₽. 4 × 60 000 = 240 000 ₽ в месяц при встрече раз в неделю. 190 000 − 166 000 = 24 000 ₽ (+14,5%). 47 500 ₽ ниже прежних 111 000 ₽ на 57%.</p>
-  <h2 style="margin:30px 0 12px">Что хочет Гульнара</h2>
-  <div class="grid g2"><div class="card"><ul class="q" style="margin:0;padding-left:18px"><li>Собрать новую систему на современном уровне, с ИИ, «чтобы работало и было не на соплях».</li><li>Вывести «Богатые и счастливые» на нормальные обороты: сейчас она почти никому не предлагает, форма устарела.</li><li>Донести методику до миллионов людей.</li><li>Переписать Telegram-канал в стиле «Рычагов счастья»: тот же визуал и схемы, вместо устаревшего «скучного».</li></ul></div>
-  <div class="card"><h3>Что предложено</h3><ul class="q" style="margin:0;padding-left:18px"><li>Образовательная платформа: текстовые уроки на 2–3 минуты, записи эфиров, подбор медитаций, задания, ИИ-помощник, свои доступы.</li><li>Записи эфиров загружает агент: режет, делает обложки и тайм-коды.</li><li>Тело собрать в уроки по 15 минут: сон, питание, движение. Настрой текстом или голосом, медитацию и разбор — аудио.</li><li>В январе провести 7 дней вживую в мини-группе и записать: живая энергия, запись выходит сильнее.</li><li>Нужен человек для сопровождения: быстро замечать, что отвалилось, и решать через агента.</li></ul></div></div>
-  <h2 style="margin:30px 0 12px">Как устроен путь</h2>
-  <div class="card mint"><p><b>Рычаги счастья</b> (вход) → <b>Богатые и счастливые</b> (флагман, книга как методичка) → <b>Финансовая психология</b> (группа) или <b>Бизнес</b> (индивидуально) или <b>Трансформация</b> (индивидуально). <b>СМПК</b> — отдельная ветка для тех, кто хочет научиться методу.</p></div>
-  <h2 style="margin:30px 0 12px">Что нужно уточнить у Гульнары</h2>
-  <div class="card"><ol class="q" style="margin:0;padding-left:20px">${OPEN.map(q=>`<li>${q}</li>`).join('')}</ol></div>
-  <div class="note" style="margin-top:16px"><b>Цифры, которые расшифровка могла исказить:</b> «266 ценников», «ценность 500» рядом с ценой 190 000 ₽, «последние потоки по сто один» (число участниц), год первого потока (в записи «1990», по смыслу 2021). Их нужно подтвердить.</div>`;
-}
-/* ---------- Гульнара: путь и деньги ---------- */
-function vPut(){
-  return `<div class="head"><div class="kicker">Расчёт</div><h1>Путь и деньги</h1><p class="lead">Сколько приносит один человек, который идёт по ступеням, и что даст поток в месяц.</p></div>
-  <div class="grid g3" style="margin-bottom:22px"><div class="kpi"><b>2 990 ₽</b><span>вход, «Рычаги счастья»</span></div><div class="kpi"><b>×15,9</b><span>скачок от входа к флагману 47 500 ₽. Между ними нет ступени</span></div><div class="kpi"><b>×4</b><span>скачок от флагмана к «Финансовой психологии» 190 000 ₽</span></div></div>
-  <div class="card" style="margin-bottom:18px"><h3>Один человек проходит весь путь</h3><p style="margin:0"><b>2 990 + 47 500 + 190 000 = 240 490 ₽</b>. До 1 000 000 ₽ нужно 22 продажи «Богатых и счастливых» по 47 500 ₽.</p></div>
-  <div class="calc"><div class="card"><h3>Калькулятор потока</h3><p class="muted" style="font-size:14px">Проценты условные, для примера. Подставьте свои цифры, это не прогноз.</p><div id="rngs"></div></div><div class="card" id="calcout"></div></div>`;
-}
-const CR=[['in','Новых людей на входе в месяц',100,5000,100,''],['c1','Купили «Рычаги счастья»',1,15,1,'%'],['c2','Из них купили флагман',1,15,1,'%'],['c3','Из флагмана купили Финансовую психологию',0,30,1,'%'],['c4','Из флагмана купили Бизнес (1 месяц)',0,10,1,'%'],['c5','Из флагмана купили Трансформацию (месяц, 1 час в неделю)',0,15,1,'%']];
-function initCalc(){
-  $('#rngs').innerHTML=CR.map(([k,t,mn,mx,st,u])=>`<div class="rng"><label for="r-${k}"><span>${t}</span><b id="v-${k}"></b></label><input id="r-${k}" type="range" min="${mn}" max="${mx}" step="${st}" value="${S.calc[k]}" data-k="${k}" data-u="${u}"></div>`).join('');
-  const calc=()=>{
-    const c=S.calc;CR.forEach(([k,,,,,u])=>{$('#v-'+k).textContent=(k==='in'?nf.format(c[k]):c[k]+'%')});
-    const n1=c.in*c.c1/100,n2=n1*c.c2/100,n3=n2*c.c3/100,n4=n2*c.c4/100,n5=n2*c.c5/100;
-    const rows=[['Рычаги счастья',n1,2990],['Богатые и счастливые',n2,47500],['Финансовая психология',n3,190000],['Бизнес, 1 месяц',n4,330000],['Трансформация, месяц',n5,240000]];
-    const tot=rows.reduce((s,r)=>s+r[1]*r[2],0);
-    $('#calcout').innerHTML=`<h3>Результат за месяц</h3><div class="tablewrap" style="margin:10px 0"><table><thead><tr><th>Ступень</th><th class="num">Покупок</th><th class="num">Выручка</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td class="num">${(Math.round(r[1]*10)/10).toString().replace('.',',')}</td><td class="num">${rub(r[1]*r[2])}</td></tr>`).join('')}</tbody></table></div><p style="font-size:22px;margin:0"><b>Итого: ${rub(tot)}</b></p><p class="muted" style="font-size:13px;margin-top:8px">Без налогов, комиссий платежей и расходов на трафик. Долю куратора и затраты нужно вычесть отдельно.</p>`;
-  };
-  $$('#rngs input').forEach(i=>i.addEventListener('input',()=>{S.calc[i.dataset.k]=+i.value;save();calc()}));calc();
-}
-/* ---------- Гульнара: доступы ---------- */
-const COLS=['Гость','Рычаги','БИС','Фин. психология','Бизнес','Трансформация','СМПК'];
-const ROWS=[
- ['Приложение «Рычаги счастья»',[0,1,1,1,1,1,1]],['7 дней «Богатые и счастливые»',[0,0,1,1,1,1,1]],['Библиотека медитаций',[0,1,1,1,1,1,1]],['Записи эфиров',[0,0,1,1,1,1,1]],['Живые вебинары потока',[0,0,1,1,1,1,1]],['ИИ-помощник',[0,1,1,1,1,1,1]],['Группа «Финансовая психология»',[0,0,0,1,0,0,0]],['Материалы индивидуальных программ',[0,0,0,0,1,1,0]],['Курс СМПК',[0,0,0,0,0,0,1]]
-];
-function vDost(){
-  const A=S.access;
-  return `<div class="head"><div class="kicker">Для Гульнары</div><h1>Доступы</h1><p class="lead">Кто что видит. Нажмите на ячейку, чтобы открыть или закрыть раздел для ступени.</p></div>
-  <div class="tablewrap"><table class="matrix"><thead><tr><th>Раздел</th>${COLS.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${ROWS.map((r,i)=>`<tr><td><b>${r[0]}</b></td>${r[1].map((v,j)=>{const k=i+'-'+j,on=A[k]===undefined?v:A[k];return `<td><button class="cell" type="button" data-act="cell" data-k="${k}" aria-pressed="${!!on}" aria-label="${r[0]} — ${COLS[j]}">${on?'✓':'—'}</button></td>`}).join('')}</tr>`).join('')}</tbody></table></div>
-  <p class="muted" style="margin-top:12px">Срок доступа (например, 90 дней) и автоматическое открытие после оплаты настраиваются отдельно для каждого продукта. Нужно решение: сколько действует доступ к записи «Богатых и счастливых».</p>`;
-}
-/* ---------- Гульнара: идеи ---------- */
-const IDEAS=[
- ['Чтобы приходило больше людей',[
-  ['Паспорт счастья как открытка для сторис','После «Рычагов счастья» человек получает красивую карточку 9:16: главный рычаг и сильные стороны. Кнопка «Поделиться». Каждый паспорт — бесплатная реклама.','средне','высокий'],
-  ['Подарить «Рычаги» подруге','При покупке — ссылка на вторую копию в подарок. Подарок покупают охотнее, чем «ещё одну программу».','быстро','высокий'],
-  ['Рассвет с Гульнарой','Бесплатная живая практика раз в неделю в 5 утра: такой формат уже собирал людей с разных континентов. Запись уходит в библиотеку.','быстро','высокий'],
-  ['Тест на входе','Короткий тест «Где мои большие деньги» ведёт сразу в нужную ступень, а не на общую страницу.','средне','средний']]],
- ['Чтобы доходили до конца',[
-  ['Серия дней как игра','Ежедневный отчёт «Богатых и счастливых» становится серией: «5 дней подряд». В конце значок и открытка «7 из 7».','быстро','высокий'],
-  ['Уроки на 2–3 минуты и по 15','Вместо двухчасовых видео — главы. Читать и слушать можно с телефона по дороге.','средне','высокий'],
-  ['Аудио как главный формат','Настрой и медитации слушают в дороге. Лента «Медитация дня» и подбор практики по запросу.','средне','средний'],
-  ['Живая часть остаётся якорем','Два живых вебинара дают дату и ощущение события. Запись без них быстро забывают.','быстро','высокий']]],
- ['Чтобы покупали следующий шаг',[
-  ['Ступень между 2 990 и 47 500 ₽','Скачок ×15,9. Проверить гипотезу: короткий продукт за 9 900–14 900 ₽ (например, 7 дней в записи без живой части) на небольшой группе.','средне','высокий'],
-  ['Рекомендация по паспорту','Платформа сама показывает следующий шаг по главному рычагу, без навязчивых рассылок: деньги → Финансовая психология, глубже → заявка на Трансформацию.','средне','высокий'],
-  ['Стена отзывов','«Километр отзывов» собрать в видео по 30 секунд и скрины внутри платформы и на страницах продаж. Только с согласия участниц.','быстро','высокий'],
-  ['Рассрочка в один клик','Продамус уже подключён: проверить условия рассрочки на суммы от 47 500 ₽ и вынести кнопку на каждую карточку.','быстро','средний']]],
- ['Чтобы держалось без постоянного ручного труда',[
-  ['ИИ-помощник по материалам','Отвечает «где что лежит» и подбирает практику. Не даёт советов по здоровью, при тяжёлом состоянии ведёт к куратору.','средне','средний'],
-  ['Куратор и агент-сторож','Один человек быстро замечает, что отвалилось: код не пришёл, доступ не открылся. Агент каждый день сверяет оплаты и доступы.','быстро','высокий'],
-  ['Выгрузка эфиров агентом','Агент режет запись, делает обложки и тайм-коды, кладёт в библиотеку. Руками ничего не загружать.','средне','средний'],
-  ['Один кабинет вместо россыпи','Заменить бот-помощник, отдельные чаты и ссылки одним входом. Сейчас бот иногда слетает.','долго','высокий']]]
-];
-function vIdei(){
-  return `<div class="head"><div class="kicker">Для Гульнары</div><h1>Идеи упаковки</h1><p class="lead">Как сделать линейку современной и привлекательной и чтобы её продуктами пользовалось больше людей. Усилие и эффект указаны по моей оценке.</p></div>
-  ${IDEAS.map(([g,list])=>`<h2 style="margin:26px 0 12px">${g}</h2><div class="grid g2">${list.map(([t,d,e,i])=>`<div class="card idea"><h3>${t}</h3><p style="margin:0">${d}</p><div class="row"><span class="chip">эффект: ${i}</span><span class="chip grey">усилие: ${e}</span></div></div>`).join('')}</div>`).join('')}
-  <h2 style="margin:30px 0 12px">Название-зонтик</h2>
-  <div class="card mint"><p>Сейчас Гульнара называет дело то «онлайн-школой финансовой психологии», то «деньгами нового времени», хотя «все приходят быть счастливыми». Один общий зонтик («Академия счастья» или другое) собирает эти программы в одно место, а названия программ остаются внутри. Решает Гульнара.</p></div>
-  <h2 style="margin:30px 0 12px">Порядок сборки</h2>
-  <div class="grid g4"><div class="card"><span class="chip">1</span><h3 style="margin-top:8px">Решения</h3><p style="margin:0;font-size:14px">Ответы Гульнары на 10 вопросов, название, цены.</p></div><div class="card"><span class="chip">2</span><h3 style="margin-top:8px">Записать</h3><p style="margin:0;font-size:14px">В январе 7 дней вживую в мини-группе и запись.</p></div><div class="card"><span class="chip">3</span><h3 style="margin-top:8px">Собрать</h3><p style="margin:0;font-size:14px">Платформа на российском сервере, доступы, оплата.</p></div><div class="card"><span class="chip">4</span><h3 style="margin-top:8px">Запустить</h3><p style="margin:0;font-size:14px">Куратор, агент-сторож, первый поток и замеры.</p></div></div>
-  <div class="note" style="margin-top:16px"><b>О данных.</b> В платформе будут ответы о состоянии человека. Это может относиться к сведениям о здоровье. Сервер нужен в России, согласия и политику проверяет юрист до запуска.</div>`;
-}
-
 /* ---------- модальное окно программы ---------- */
 function openProg(id){
   const p=P[id];const [t]=STATE_USER[id]||['',''];
   const ov=document.createElement('div');ov.className='ov';
-  ov.innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-label="${p.name}"><button class="x" type="button" data-act="closeov" aria-label="Закрыть">×</button><span class="chip gold">${t}</span><h2 style="margin-top:10px">${p.name}</h2><p style="font-weight:800;font-size:22px;color:var(--teal);margin:6px 0 10px">${p.price}</p><p>${p.format}</p><p class="muted"><b>Срок:</b> ${p.dur.split('(')[0]}</p><p style="margin-top:16px"><button class="btn" type="button" data-act="toast" data-t="В прототипе оплата и заявка не подключены">${['biz','tr'].includes(id)?'Оставить заявку':(id==='ryc'?'Открыть приложение':'Записаться')}</button></p></div>`;
+  const main=id==='ryc'?`<a class="btn" href="${APP_URL}" target="_blank" rel="noopener">Открыть приложение ↗</a>`:`<button class="btn" type="button" data-act="toast" data-t="В прототипе оплата и заявка не подключены">${['biz','tr'].includes(id)?'Оставить заявку':'Записаться'}</button>`;
+  ov.innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-label="${p.name}"><button class="x" type="button" data-act="closeov" aria-label="Закрыть">×</button><span class="chip gold">${t}</span><h2 style="margin-top:10px">${p.name}</h2><p style="font-weight:800;font-size:22px;color:var(--teal);margin:6px 0 10px">${p.price}</p><p>${p.format}</p><p class="muted"><b>Срок:</b> ${p.dur.split('(')[0]}</p><p style="margin-top:16px">${main}</p></div>`;
   document.body.appendChild(ov);ov.querySelector('.x').focus();
 }
 
 /* ---------- события ---------- */
 document.addEventListener('click',e=>{
-  const rb=e.target.closest('.role button');if(rb){S.role=rb.dataset.role;save();go(DEF[S.role]);return}
-  const nd=e.target.closest('.node');
-  if(nd&&nd.dataset.id){openDrawer(nd.dataset.id);return}
   const t=e.target.closest('[data-act]');
   if(!t){if(e.target.classList&&e.target.classList.contains('ov'))e.target.remove();return}
   const a=t.dataset.act;
@@ -925,20 +778,15 @@ document.addEventListener('click',e=>{
   else if(a==='toast')toast(t.dataset.t);
   else if(a==='prog')openProg(t.dataset.id);
   else if(a==='closeov')t.closest('.ov').remove();
-  else if(a==='closedrawer'){$('#drawer').classList.remove('open');$$('.node').forEach(n=>n.classList.remove('sel'))}
-  else if(a==='zoom')zoomAt(+t.dataset.d>0?1.2:1/1.2);
-  else if(a==='fit')fit();
   else if(['libopen','fav','need','dur','sec','myshelf','libreset'].includes(a))libAct(a,t);
   else if(a==='ask')window.__ask(t.dataset.t);
-  else if(a==='cell'){const k=t.dataset.k;const [i,j]=k.split('-').map(Number);const cur=S.access[k]===undefined?ROWS[i][1][j]:S.access[k];S.access[k]=cur?0:1;save();t.setAttribute('aria-pressed',!!S.access[k]);t.textContent=S.access[k]?'✓':'—'}
 });
 document.addEventListener('submit',e=>{
   if(e.target.id==='rep'){e.preventDefault();const f=e.target,d=+f.dataset.day,r={};CHECKS.forEach(([k])=>r[k]=f.elements[k].checked);r.sleepTime=f.elements.sleepTime.value;r.thoughts=f.elements.thoughts.value;S.reports[d]=r;save();toast('Отчёт сохранён. Благодарю, серия: '+streak()+' дн.');$('.chip.gold',f.closest('.block')).textContent='сдан'}
   if(e.target.id==='medq'){e.preventDefault();libF.q=$('#medi').value;libF.need='';paintLib()}
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=$('.ov');if(o)o.remove();const d=$('#drawer');if(d&&d.classList.contains('open'))d.classList.remove('open')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=$('.ov');if(o)o.remove();}});
 window.addEventListener('hashchange',()=>{$$('.ov').forEach(o=>o.remove());render()});
-window.addEventListener('resize',()=>{if($('#bw'))fit()});
 render();
 })();
 </script>
